@@ -1,0 +1,15 @@
+# Local environment configuration and credentials
+.env
+.env.*
+**/.env
+**/.env.*
+!.env.example
+!**/.env.example
+
+# Generated application output
+**/node_modules/
+**/build/
+**/__pycache__/
+*.py[cod]
+backend/uploads/
+

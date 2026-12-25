@@ -1,0 +1,301 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: light;
+    --page-background: #f8f6f2;
+    --section-background: #f0ece5;
+    --card-background: #ffffff;
+    --navbar-background: #ffffff;
+    --footer-background: #171717;
+    --text-primary: #171717;
+    --text-secondary: #737373;
+    --accent-color: #8b735b;
+    --discount-color: #9b2c2c;
+    --button-primary-background: #171717;
+    --button-primary-text: #ffffff;
+    --button-secondary-background: #ffffff;
+    --button-secondary-text: #171717;
+    --button-hover-background: #8b735b;
+    --button-hover-text: #ffffff;
+    --success-color: #15803d;
+    --warning-color: #b45309;
+    --error-color: #dc2626;
+    --border-color: #e7e2da;
+    --font-body: 'Inter', 'Noto Sans Khmer', 'Khmer OS Siemreap', ui-sans-serif, system-ui, sans-serif;
+    --font-display: 'Playfair Display', 'Noto Sans Khmer', 'Khmer OS Siemreap', Georgia, 'Times New Roman', serif;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply text-ink antialiased;
+    min-height: 100vh;
+    background-color: var(--page-background);
+    font-family: var(--font-body);
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    font-optical-sizing: auto;
+    letter-spacing: -0.025em;
+    line-height: 1.15;
+  }
+
+  button,
+  input,
+  select,
+  textarea {
+    font-family: inherit;
+  }
+
+  ::selection {
+    background: #e5ded4;
+    color: #171717;
+  }
+
+  :focus-visible {
+    outline: 2px solid #8b735b;
+    outline-offset: 3px;
+  }
+
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: #c7c7c7 transparent;
+  }
+
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: #c7c7c7;
+    border: 2px solid transparent;
+    border-radius: 9999px;
+    background-clip: padding-box;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: #8b735b;
+    background-clip: padding-box;
+    border: 2px solid transparent;
+  }
+}
+
+@layer components {
+  .container-custom {
+    @apply mx-auto w-full max-w-[1440px] px-5 sm:px-8 lg:px-10;
+  }
+
+  /* Buttons */
+  .btn-primary {
+    @apply relative inline-flex min-h-11 items-center justify-center gap-2 rounded-lg px-6 py-3 text-sm font-semibold transition-colors duration-200 active:scale-[0.98] disabled:pointer-events-none disabled:opacity-50;
+    color: var(--button-primary-text);
+    background-color: var(--button-primary-background);
+  }
+
+  .btn-primary:hover {
+    color: var(--button-hover-text);
+    background-color: var(--button-hover-background);
+  }
+
+  .btn-secondary {
+    @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-lg border border-gray-200 px-6 py-3 text-sm font-semibold transition-colors duration-200 active:scale-[0.98] disabled:pointer-events-none disabled:opacity-50;
+    color: var(--button-secondary-text);
+    background-color: var(--button-secondary-background);
+  }
+
+  .btn-secondary:hover {
+    color: var(--button-hover-text);
+    border-color: var(--button-hover-background);
+    background-color: var(--button-hover-background);
+  }
+
+  .btn-outline {
+    @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-lg border px-6 py-3 text-sm font-semibold transition-colors duration-200 active:scale-[0.98] disabled:pointer-events-none disabled:opacity-50;
+    color: var(--button-secondary-text);
+    border-color: var(--button-secondary-text);
+    background-color: var(--button-secondary-background);
+  }
+
+  .btn-outline:hover {
+    color: var(--button-hover-text);
+    border-color: var(--button-hover-background);
+    background-color: var(--button-hover-background);
+  }
+
+  .btn-light {
+    @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-lg px-6 py-3 text-sm font-semibold transition-colors duration-200 active:scale-[0.98] disabled:pointer-events-none disabled:opacity-50;
+    color: var(--button-secondary-text);
+    background-color: var(--button-secondary-background);
+  }
+
+  .btn-light:hover {
+    color: var(--button-hover-text);
+    background-color: var(--button-hover-background);
+  }
+
+  .btn-ghost {
+    @apply inline-flex items-center gap-1.5 text-sm font-semibold text-ink underline-offset-4 transition-colors hover:underline;
+  }
+
+  .btn-ghost:hover {
+    color: var(--accent-color);
+  }
+
+  /* Forms */
+  .input-field {
+    @apply w-full rounded-lg border border-gray-200 bg-surface px-4 py-3 text-sm text-ink outline-none transition-colors duration-200 placeholder:text-gray-400 hover:border-gray-400 focus:border-primary-500 focus:ring-2 focus:ring-primary-500/15;
+  }
+
+  .label-text {
+    @apply mb-2 block text-[11px] font-bold uppercase tracking-[0.16em] text-gray-600;
+  }
+
+  /* Surfaces */
+  .surface-card {
+    @apply rounded-xl border border-gray-200 bg-white shadow-soft;
+  }
+
+  .product-card {
+    @apply relative flex h-full flex-col rounded-xl border border-gray-200 bg-white shadow-soft transition-shadow duration-200 hover:shadow-card;
+  }
+
+  .eyebrow {
+    @apply text-xs font-bold uppercase tracking-[0.24em] text-accent;
+  }
+
+  .badge {
+    @apply inline-flex items-center gap-1 rounded-md px-3 py-1 text-xs font-medium uppercase tracking-[0.12em];
+  }
+
+  .badge-primary {
+    @apply bg-primary-100 text-primary-800;
+  }
+
+  .glass-card {
+    @apply border border-gray-200 bg-white/95 shadow-soft backdrop-blur-xl;
+  }
+
+  .field-error {
+    @apply mt-1.5 flex items-start gap-1.5 text-xs font-medium text-red-700;
+  }
+}
+
+/* Consistent customer-facing type scale. Kept outside Tailwind layers so it
+   takes precedence over older one-off text-size utility classes. */
+body {
+  font-size: 16px;
+}
+
+h1:not(.hero-headline) {
+  font-size: 24px;
+  line-height: 1.2;
+}
+
+h2.font-display {
+  font-size: 26px;
+  line-height: 1.2;
+}
+
+.nav-link {
+  font-family: 'Inter', 'Noto Sans Khmer', ui-sans-serif, system-ui, sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.btn-primary,
+.btn-secondary,
+.btn-outline,
+.btn-light,
+.btn-ghost {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+@media (min-width: 640px) {
+  h1:not(.hero-headline) {
+    font-size: 28px;
+  }
+
+  h2.font-display {
+    font-size: 30px;
+  }
+}
+
+@media (min-width: 1024px) {
+  h1:not(.hero-headline) {
+    font-size: 32px;
+  }
+
+  h2.font-display {
+    font-size: 36px;
+  }
+}
+
+/* ---------- Utilities & motion ---------- */
+
+.text-balance {
+  text-wrap: balance;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.fade-in {
+  animation: fadeInUp 0.45s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+input[type='range'] {
+  accent-color: #8b735b;
+}
+
+.btn-primary, .btn-secondary, .btn-outline, .btn-light { border-radius: 10px; }
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Keep large panels and cards within the storefront's 8–12px radius scale. */
+.rounded-2xl,
+.rounded-3xl,
+.rounded-\[1\.5rem\],
+.rounded-\[1\.75rem\] { border-radius: 10px !important; }
+.rounded-\[2rem\],
+.rounded-\[2\.25rem\],
+.rounded-\[2\.5rem\] { border-radius: 12px !important; }

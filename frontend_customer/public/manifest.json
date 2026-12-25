@@ -1,0 +1,15 @@
+{
+  "short_name": "E-Commerce",
+  "name": "E-Commerce Store",
+  "icons": [
+    {
+      "src": "ecommerce-logo.png",
+      "type": "image/png",
+      "sizes": "1024x1024"
+    }
+  ],
+  "start_url": ".",
+  "display": "standalone",
+  "theme_color": "#F8F6F2",
+  "background_color": "#F8F6F2"
+}
